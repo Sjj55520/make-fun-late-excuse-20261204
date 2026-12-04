@@ -5,7 +5,7 @@ EXCUSE = "Sorry I'm late—my calendar invited me to a meeting about meetings, a
 
 
 def deliver() -> str:
-    text = " ".join(EXCUSE.split())
+    text = " ".join(EXCUSE.strip().split())
     target = Path(environ.get("MAKEFUN_OUTPUT_DIR", "output"))
     target.mkdir(parents=True, exist_ok=True)
     (target / "entry.txt").write_text(text + "\n", encoding="utf-8")
